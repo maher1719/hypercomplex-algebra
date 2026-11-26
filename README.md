@@ -5,6 +5,8 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+%20%7C%203.11%20%7C%203.13%20%7C%203.14-yellow.svg)](https://www.python.org/downloads/)
+[![Ask DeepWiki](https://shields.io)](https://deepwiki.com/maher1719/hypercomplex-algebra)
+
 [![Tests](https://img.shields.io/badge/tests-340+%20passed-brightgreen.svg)](https://github.com/maher1719/hypercomplex-algebra/actions)
 
 > *"Juniors are your future seniors. I am a junior at abstract algebra and hypercomplex numbers; I had an idea, and I executed it. Just as you were taught by seniors yesterday, teach juniors today, and let the sacred message pass on."*
@@ -129,7 +131,7 @@ print(result)  # "e7" (or whatever the left-fold produces)
 
 # With coefficients
 result = multiply_expressions("3e1 + 2e2", "e1 - e2")
-print(result)  # "-3 + e3"  (example; actual result depends on sign laws)
+print(result)  # "-1 - 5e3"  (example; actual result depends on sign laws)
 ```
 
 ### Split Algebras
