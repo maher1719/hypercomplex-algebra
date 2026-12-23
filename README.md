@@ -22,6 +22,7 @@
 - [Quick Start](#quick-start)
 - [Supported Algebras](#supported-algebras)
 - [Tensor Products](#tensor-products)
+- [Physics & Scientific Applications](#physics--scientific-applications)
 - [Unary Operations](#unary-operations)
   - [Conjugate](#conjugate)
   - [Norm](#norm)
@@ -206,6 +207,8 @@ print(result)  # "-1"  (three slots, each gives -1: (-1)³ = -1)
 
 ---
 
+
+
 ## Supported Algebras
 
 | Kind | `kind` string | `dim` required? | Description |
@@ -235,6 +238,17 @@ e[1,3,2] · e[1,4,3]
 The `e[i,j,k]` notation uses **0-indexed slots** (consistent with Python conventions). The coefficient is always **outside** the bracket: `-3e[1,2,0]`.
 
 ---
+
+## Physics & Scientific Applications
+
+Beyond abstract algebra exploration, `hypercomplex-algebra` and `hypercomplex-engine` provide a lightweight, zero-overhead computational testbed for mathematical physics and field theory—requiring no external matrix or Clifford libraries. See [`examples/README.md`](examples/README.md) for full details and runnable scripts:
+
+- **Relativistic Electromagnetism in Bioctonions ($\mathbb{C} \otimes \mathbb{O}$):** Using two-slot tensor products (`slots = [("standard", None), ("standard", None)]`), the commuting complex unit $i = e_{[1,0]}$ combines with spatial octonion units so that $(i e_1)^2 = e_{[1,1]}^2 = +1$. This converts Euclidean Cayley–Dickson generators into a Minkowski hyperbolic operator, unifying Maxwell's four equations into a single Riemann–Silberstein wave equation ($\partial_t F = -e_{[1,1]} \partial_x F$) in [`examples/maxwell_riemann_silberstein.py`](examples/maxwell_riemann_silberstein.py).
+- **Spacetime Clifford Algebra $Cl(1,3) \cong \mathbb{H} \otimes \mathbb{H}_{\text{split}}$:** Combining standard and split quaternions (`slots = [("standard", None), ("split", 2)]`) constructs the four anticommuting Dirac gamma matrices ($\gamma^0 = e_{[0,2]}$, $\gamma^k = e_{[k,3]}$ with metric signature $\text{diag}(+1, -1, -1, -1)$) and chiral pseudoscalar $\gamma^5 = \gamma^0 \gamma^1 \gamma^2 \gamma^3$ directly from tensor products in [`examples/dirac_spacetime_algebra.py`](examples/dirac_spacetime_algebra.py).
+- **Particle Symmetries & Minimal Left Ideals ($\mathbb{C} \otimes \mathbb{O}$):** Constructs primitive idempotent projectors ($v^2 = v$, $v = \frac{1}{2}(1 + i e_7)$), verifies fermionic ladder operators ($\alpha_k v = 0$, $\{\alpha_j, \alpha_k^\dagger\} = \delta_{jk}$), and generates all 8 states of a single Standard Model fermion generation in [`examples/standard_model_ideals.py`](examples/standard_model_ideals.py).
+- **64D Dixon Algebra ($\mathbb{C} \otimes \mathbb{H} \otimes \mathbb{O}$) & Associator Dynamics:** Resolves all 4,096 basis products of a 3-slot 64D tensor space to benchmark Artin alternativity versus dynamic non-associative associator evolution ($[\text{Op}, \partial_x F, F]$) alongside `dual_split` Lorentzian screw kinematics in [`examples/dixon_grand_unification_testbed.py`](examples/dixon_grand_unification_testbed.py).
+
+All four physics benchmarks are verified automatically in CI via [`tests/test_examples.py`](tests/test_examples.py).
 
 
 ## Unary Operations
