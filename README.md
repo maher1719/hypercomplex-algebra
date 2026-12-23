@@ -5,6 +5,7 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+%20%7C%203.11%20%7C%203.13%20%7C%203.14-yellow.svg)](https://www.python.org/downloads/)
+[![DOI](https://zenodo.org/badge/github/1380403629.svg)](https://doi.org/10.5281/zenodo.25581057)
 [![Ask DeepWiki](https://shields.io)](https://deepwiki.com/maher1719/hypercomplex-algebra)
 [![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/maher1719/hypercomplex-algebra?utm_source=readme&utm_medium=badge)
 [![Tests](https://img.shields.io/badge/tests-340+%20passed-brightgreen.svg)](https://github.com/maher1719/hypercomplex-algebra/actions)
