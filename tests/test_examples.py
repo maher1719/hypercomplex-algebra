@@ -69,3 +69,15 @@ def test_standard_model_minimal_left_ideal() -> None:
     assert checks["annihilated"] is True
     assert checks["car_satisfied"] is True
     assert checks["all_states_nonzero"] is True
+
+
+def test_dixon_grand_unification_testbed() -> None:
+    """Verify 64D C ⊗ H ⊗ O table resolution, associator dynamics, and norm drift."""
+    mod = _load_example("dixon_grand_unification_testbed.py")
+    metrics = mod.run_64d_simulation(nx=80, dx=0.1, dt=0.02, steps=40)
+
+    assert metrics["resolved_rules"] == 4096.0
+    assert metrics["assoc_subalgebra_norm"] == 0.0
+    assert metrics["octonion_associator_init"] > 0.1
+    assert metrics["octonion_associator_final"] > 0.1
+    assert metrics["rel_drift"] < 1e-6
